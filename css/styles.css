@@ -1,0 +1,614 @@
+/* ========================================
+   RESET E CONFIGURAÇÕES GLOBAIS
+   ======================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Comic Sans MS', 'Chalkboard SE', 'Comic Neue', cursive, sans-serif;
+    background: linear-gradient(135deg, #FFA07A 0%, #FFD700 25%, #98FB98 50%, #87CEEB 75%, #DDA0DD 100%);
+    background-size: 400% 400%;
+    animation: gradientShift 15s ease infinite;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+@keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* ========================================
+   SISTEMA DE TELAS
+   ======================================== */
+.tela {
+    display: none;
+    width: 100%;
+    max-width: 1000px;
+    animation: aparecer 0.6s ease-out;
+}
+
+.tela.ativa {
+    display: block;
+}
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: scale(0.9) translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+/* ========================================
+   TELA INICIAL
+   ======================================== */
+.container-inicial {
+    text-align: center;
+}
+
+.titulo-jogo h1 {
+    font-size: 4em;
+    color: white;
+    text-shadow: 
+        4px 4px 0 #FF6B9D,
+        8px 8px 0 #C44569;
+    margin-bottom: 10px;
+    animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+.subtitulo {
+    font-size: 1.8em;
+    color: white;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+    margin-bottom: 50px;
+    font-weight: bold;
+}
+
+.card-nome {
+    background: white;
+    border-radius: 30px;
+    padding: 50px 40px;
+    box-shadow: 
+        0 10px 0 rgba(0,0,0,0.1),
+        0 20px 40px rgba(0,0,0,0.3);
+    border: 5px solid #4A5568;
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+.card-nome label {
+    display: block;
+    font-size: 1.5em;
+    color: #2D3748;
+    margin-bottom: 20px;
+    font-weight: bold;
+}
+
+.card-nome input {
+    width: 100%;
+    padding: 20px;
+    font-size: 1.3em;
+    border: 4px solid #4A5568;
+    border-radius: 15px;
+    margin-bottom: 30px;
+    font-family: inherit;
+    transition: all 0.3s;
+}
+
+.card-nome input:focus {
+    outline: none;
+    border-color: #FF6B9D;
+    transform: scale(1.02);
+    box-shadow: 0 0 0 4px rgba(255, 107, 157, 0.2);
+}
+
+.btn-jogar {
+    width: 100%;
+    padding: 20px;
+    font-size: 1.5em;
+    font-weight: bold;
+    background: linear-gradient(135deg, #FF6B9D 0%, #FEC163 100%);
+    color: white;
+    border: none;
+    border-radius: 15px;
+    cursor: pointer;
+    box-shadow: 
+        0 6px 0 #C44569,
+        0 10px 20px rgba(0,0,0,0.3);
+    transition: all 0.2s;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.btn-jogar:hover {
+    transform: translateY(-3px);
+    box-shadow: 
+        0 9px 0 #C44569,
+        0 15px 30px rgba(0,0,0,0.4);
+}
+
+.btn-jogar:active {
+    transform: translateY(3px);
+    box-shadow: 
+        0 3px 0 #C44569,
+        0 5px 10px rgba(0,0,0,0.3);
+}
+
+/* ========================================
+   TELA DO QUIZ
+   ======================================== */
+.container-quiz {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* Header do Jogo */
+.header-jogo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: white;
+    padding: 15px 25px;
+    border-radius: 20px;
+    border: 4px solid #4A5568;
+    box-shadow: 0 6px 0 rgba(0,0,0,0.1);
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.info-jogador,
+.info-pontos {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.3em;
+    font-weight: bold;
+    color: #2D3748;
+}
+
+.icone-jogador,
+.icone-estrela {
+    font-size: 1.8em;
+}
+
+.timer-container {
+    flex: 1;
+    min-width: 200px;
+    text-align: center;
+}
+
+.barra-progresso {
+    width: 100%;
+    height: 20px;
+    background: #E2E8F0;
+    border-radius: 10px;
+    border: 3px solid #4A5568;
+    overflow: hidden;
+    margin-bottom: 5px;
+}
+
+.barra-preenchida {
+    height: 100%;
+    background: linear-gradient(90deg, #48BB78 0%, #38A169 100%);
+    transition: width 0.5s ease;
+    border-radius: 7px;
+}
+
+.texto-progresso {
+    font-size: 1.1em;
+    font-weight: bold;
+    color: #2D3748;
+}
+
+/* Card da Pergunta */
+.card-pergunta {
+    background: white;
+    border-radius: 25px;
+    border: 5px solid #4A5568;
+    box-shadow: 0 8px 0 rgba(0,0,0,0.1);
+    overflow: hidden;
+}
+
+.card-imagem {
+    min-height: 100px;
+    background: linear-gradient(135deg, #FFA07A 0%, #FFD700 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.imagem-pergunta {
+    max-width: 100%;
+    max-height: 300px;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    border: 4px solid white;
+}
+
+.card-texto {
+    padding: 30px;
+    background: #FFF8DC;
+}
+
+.card-texto h2 {
+    font-size: 1.8em;
+    color: #2D3748;
+    text-align: center;
+    line-height: 1.4;
+}
+
+/* Grid de Alternativas */
+.grid-alternativas {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.card-alternativa {
+    background: white;
+    border: 5px solid #4A5568;
+    border-radius: 20px;
+    padding: 25px;
+    cursor: pointer;
+    transition: all 0.3s;
+    box-shadow: 0 6px 0 rgba(0,0,0,0.1);
+    position: relative;
+    min-height: 120px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.letra-alternativa {
+    position: absolute;
+    top: 10px;
+    left: 15px;
+    font-size: 1.5em;
+    font-weight: bold;
+    color: #4A5568;
+}
+
+.texto-alternativa {
+    font-size: 1.2em;
+    font-weight: bold;
+    color: #2D3748;
+    text-align: center;
+    padding-top: 15px;
+}
+
+.card-alternativa:hover:not(.desabilitada) {
+    transform: translateY(-5px) scale(1.03);
+    box-shadow: 0 10px 0 rgba(0,0,0,0.15);
+}
+
+.card-alternativa:active:not(.desabilitada) {
+    transform: translateY(0) scale(0.98);
+}
+
+/* Cores das alternativas */
+.card-alternativa:nth-child(1) {
+    background: linear-gradient(135deg, #FFB347 0%, #FFA07A 100%);
+    border-color: #FF8C42;
+}
+
+.card-alternativa:nth-child(2) {
+    background: linear-gradient(135deg, #FFD700 0%, #FFC733 100%);
+    border-color: #FFB700;
+}
+
+.card-alternativa:nth-child(3) {
+    background: linear-gradient(135deg, #98FB98 0%, #90EE90 100%);
+    border-color: #7FD87F;
+}
+
+.card-alternativa:nth-child(4) {
+    background: linear-gradient(135deg, #87CEEB 0%, #6FB3E0 100%);
+    border-color: #5A9FD4;
+}
+
+/* Estados das alternativas */
+.card-alternativa.correta {
+    background: linear-gradient(135deg, #48BB78 0%, #38A169 100%) !important;
+    border-color: #2F855A !important;
+    animation: acertou 0.6s ease;
+}
+
+.card-alternativa.errada {
+    background: linear-gradient(135deg, #FC8181 0%, #F56565 100%) !important;
+    border-color: #E53E3E !important;
+    animation: errou 0.6s ease;
+}
+
+.card-alternativa.correta .texto-alternativa,
+.card-alternativa.errada .texto-alternativa,
+.card-alternativa.correta .letra-alternativa,
+.card-alternativa.errada .letra-alternativa {
+    color: white;
+}
+
+.card-alternativa.desabilitada {
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+@keyframes acertou {
+    0%, 100% { transform: scale(1); }
+    25% { transform: scale(1.1) rotate(5deg); }
+    75% { transform: scale(1.1) rotate(-5deg); }
+}
+
+@keyframes errou {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-10px); }
+    50% { transform: translateX(10px); }
+    75% { transform: translateX(-10px); }
+}
+
+/* Botão Próxima */
+.btn-proxima {
+    padding: 20px 40px;
+    font-size: 1.4em;
+    font-weight: bold;
+    background: linear-gradient(135deg, #667EEA 0%, #764BA2 100%);
+    color: white;
+    border: none;
+    border-radius: 15px;
+    cursor: pointer;
+    box-shadow: 
+        0 6px 0 #5A67D8,
+        0 10px 20px rgba(0,0,0,0.3);
+    transition: all 0.2s;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin: 0 auto;
+    display: block;
+}
+
+.btn-proxima:hover {
+    transform: translateY(-3px);
+    box-shadow: 
+        0 9px 0 #5A67D8,
+        0 15px 30px rgba(0,0,0,0.4);
+}
+
+.btn-proxima:active {
+    transform: translateY(3px);
+    box-shadow: 
+        0 3px 0 #5A67D8,
+        0 5px 10px rgba(0,0,0,0.3);
+}
+
+/* ========================================
+   TELA DE RESULTADO
+   ======================================== */
+.container-resultado {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.card-resultado {
+    background: white;
+    border-radius: 30px;
+    padding: 40px;
+    border: 5px solid #4A5568;
+    box-shadow: 0 10px 0 rgba(0,0,0,0.1);
+    text-align: center;
+}
+
+.titulo-vitoria {
+    font-size: 3em;
+    color: #FF6B9D;
+    text-shadow: 3px 3px 0 #C44569;
+    margin-bottom: 20px;
+}
+
+.nome-resultado {
+    font-size: 2em;
+    font-weight: bold;
+    color: #2D3748;
+    margin-bottom: 20px;
+}
+
+.pontos-grandes {
+    font-size: 4em;
+    font-weight: bold;
+    background: linear-gradient(135deg, #FF6B9D 0%, #FEC163 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin: 20px 0;
+}
+
+.percentual {
+    font-size: 1.5em;
+    color: #4A5568;
+    font-weight: bold;
+}
+
+/* Card do Ranking */
+.card-ranking {
+    background: white;
+    border-radius: 30px;
+    padding: 30px;
+    border: 5px solid #4A5568;
+    box-shadow: 0 10px 0 rgba(0,0,0,0.1);
+}
+
+.titulo-ranking {
+    font-size: 2em;
+    color: #2D3748;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.lista-ranking {
+    max-height: 350px;
+    overflow-y: auto;
+    padding: 10px;
+}
+
+.item-ranking {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    background: linear-gradient(135deg, #FFF8DC 0%, #FFEAA7 100%);
+    border-radius: 15px;
+    border: 3px solid #4A5568;
+    margin-bottom: 12px;
+    box-shadow: 0 4px 0 rgba(0,0,0,0.1);
+}
+
+.item-ranking:last-child {
+    margin-bottom: 0;
+}
+
+.posicao-ranking {
+    font-size: 2em;
+    font-weight: bold;
+    min-width: 60px;
+    text-align: center;
+}
+
+.nome-ranking {
+    flex: 1;
+    font-size: 1.3em;
+    font-weight: bold;
+    color: #2D3748;
+    text-align: left;
+    padding: 0 15px;
+}
+
+.pontos-ranking {
+    font-size: 1.4em;
+    font-weight: bold;
+    color: #48BB78;
+    background: white;
+    padding: 8px 15px;
+    border-radius: 10px;
+    border: 2px solid #4A5568;
+}
+
+/* Botões Finais */
+.botoes-finais {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+}
+
+.btn-limpar {
+    padding: 18px 35px;
+    font-size: 1.2em;
+    font-weight: bold;
+    background: linear-gradient(135deg, #FC8181 0%, #F56565 100%);
+    color: white;
+    border: none;
+    border-radius: 15px;
+    cursor: pointer;
+    box-shadow: 
+        0 5px 0 #E53E3E,
+        0 8px 15px rgba(0,0,0,0.3);
+    transition: all 0.2s;
+    text-transform: uppercase;
+}
+
+.btn-limpar:hover {
+    transform: translateY(-2px);
+    box-shadow: 
+        0 7px 0 #E53E3E,
+        0 12px 20px rgba(0,0,0,0.4);
+}
+
+.btn-limpar:active {
+    transform: translateY(2px);
+    box-shadow: 
+        0 3px 0 #E53E3E,
+        0 5px 10px rgba(0,0,0,0.3);
+}
+
+/* ========================================
+   RESPONSIVIDADE
+   ======================================== */
+@media (max-width: 768px) {
+    .titulo-jogo h1 {
+        font-size: 2.5em;
+    }
+
+    .subtitulo {
+        font-size: 1.3em;
+    }
+
+    .card-nome {
+        padding: 30px 20px;
+    }
+
+    .header-jogo {
+        flex-direction: column;
+        padding: 15px;
+    }
+
+    .card-texto h2 {
+        font-size: 1.3em;
+    }
+
+    .grid-alternativas {
+        grid-template-columns: 1fr;
+    }
+
+    .titulo-vitoria {
+        font-size: 2em;
+    }
+
+    .pontos-grandes {
+        font-size: 3em;
+    }
+
+    .botoes-finais {
+        flex-direction: column;
+    }
+
+    .btn-jogar,
+    .btn-limpar {
+        width: 100%;
+    }
+}
+
+/* ========================================
+   SCROLLBAR CUSTOMIZADA
+   ======================================== */
+.lista-ranking::-webkit-scrollbar {
+    width: 10px;
+}
+
+.lista-ranking::-webkit-scrollbar-track {
+    background: #E2E8F0;
+    border-radius: 10px;
+}
+
+.lista-ranking::-webkit-scrollbar-thumb {
+    background: #667EEA;
+    border-radius: 10px;
+}
+
+.lista-ranking::-webkit-scrollbar-thumb:hover {
+    background: #5A67D8;
+}

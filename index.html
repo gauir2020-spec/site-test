@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz da Célula - Jogo Educativo</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- Tela Inicial -->
+    <div id="tela-inicial" class="tela ativa">
+        <div class="container-inicial">
+            <div class="titulo-jogo">
+                <h1>🧬 QUIZ DA CÉLULA</h1>
+                <p class="subtitulo">Descubra as organelas!</p>
+            </div>
+            <div class="card-nome">
+                <label for="nome-usuario">Digite seu nome:</label>
+                <input type="text" id="nome-usuario" placeholder="Seu nome aqui" maxlength="20">
+                <button id="btn-iniciar" class="btn-jogar">JOGAR AGORA!</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tela do Quiz -->
+    <div id="tela-quiz" class="tela">
+        <div class="container-quiz">
+            <!-- Header com informações -->
+            <div class="header-jogo">
+                <div class="info-jogador">
+                    <span class="icone-jogador">👤</span>
+                    <span id="nome-display"></span>
+                </div>
+                <div class="timer-container">
+                    <div class="barra-progresso">
+                        <div class="barra-preenchida" id="barra-progresso"></div>
+                    </div>
+                    <div class="texto-progresso">
+                        <span id="questao-atual">1</span>/<span id="total-questoes">20</span>
+                    </div>
+                </div>
+                <div class="info-pontos">
+                    <span class="icone-estrela">⭐</span>
+                    <span id="pontos-display">0</span>
+                </div>
+            </div>
+
+            <!-- Carta da Pergunta -->
+            <div class="card-pergunta">
+                <div class="card-imagem" id="container-imagem">
+                    <!-- Imagem aparece aqui -->
+                </div>
+                <div class="card-texto">
+                    <h2 id="texto-pergunta"></h2>
+                </div>
+            </div>
+
+            <!-- Cards de Alternativas -->
+            <div id="area-alternativas" class="grid-alternativas">
+                <!-- Alternativas aparecem aqui -->
+            </div>
+
+            <!-- Botão Próxima -->
+            <button id="btn-proxima" class="btn-proxima" style="display: none;">
+                PRÓXIMA ➜
+            </button>
+        </div>
+    </div>
+
+    <!-- Tela de Resultado -->
+    <div id="tela-resultado" class="tela">
+        <div class="container-resultado">
+            <div class="card-resultado">
+                <h1 class="titulo-vitoria">🎉 PARABÉNS!</h1>
+                <div class="info-resultado">
+                    <p class="nome-resultado" id="nome-final"></p>
+                    <div class="pontos-grandes">
+                        <span id="pontos-final">0</span>/<span id="pontos-total">20</span>
+                    </div>
+                    <p class="percentual" id="percentual-final"></p>
+                </div>
+            </div>
+
+            <!-- Ranking -->
+            <div class="card-ranking">
+                <h2 class="titulo-ranking">🏆 RANKING</h2>
+                <div id="lista-ranking" class="lista-ranking"></div>
+            </div>
+
+            <!-- Botões -->
+            <div class="botoes-finais">
+                <button id="btn-reiniciar" class="btn-jogar">JOGAR DE NOVO</button>
+                <button id="btn-limpar-ranking" class="btn-limpar">LIMPAR RANKING</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
